@@ -1,0 +1,35 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding-block: clamp(5rem, 15vw, 10rem);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: clamp(4rem, 18vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--c-red); /* large display text: ≥3:1 meets AA for large text */
+}
+
+.title {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.prompt {
+  color: var(--c-green);
+}
+
+.body {
+  color: var(--c-muted);
+}
+
+.home {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding-block: 0.5rem;
+}

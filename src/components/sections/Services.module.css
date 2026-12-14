@@ -1,0 +1,53 @@
+.grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.75rem;
+  transition: background-color 120ms steps(2);
+}
+
+.card:hover {
+  background: var(--c-green-dim);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--c-green);
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.desc {
+  color: var(--c-muted);
+  flex: 1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--c-text);
+  border: 1px solid var(--c-border);
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

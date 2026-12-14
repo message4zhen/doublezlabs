@@ -1,0 +1,93 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(4rem, 12vw, 8rem);
+  /* Faint dotted diagonals, echoing the LinkedIn banner. */
+  background-image: radial-gradient(var(--c-green-dim) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  background-position: 0 0;
+}
+
+.hero::before {
+  /* Fade the dot pattern out towards the content. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 0%, var(--c-bg) 55%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.title {
+  font-size: clamp(2.25rem, 8vw, 3.75rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.nowrapEnd {
+  /* Keep the cursor glued to the last word instead of wrapping alone. */
+  white-space: nowrap;
+}
+
+.nowrapEnd :global(.cursor) {
+  width: 0.45em;
+  height: 0.8em;
+  vertical-align: -0.02em;
+}
+
+.prompt {
+  color: var(--c-green);
+}
+
+.tagline {
+  font-family: var(--font-mono);
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  color: var(--c-green);
+}
+
+.pitch {
+  max-width: 36rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+  color: var(--c-muted);
+  margin-bottom: 0.75rem;
+}
+
+.bar {
+  display: block;
+  width: 4rem;
+  height: 6px;
+  margin-top: 1.5rem;
+  background: var(--c-red);
+}
+
+.logo {
+  display: none;
+  width: 100%;
+  max-width: 320px;
+  justify-self: end;
+  image-rendering: pixelated;
+  mix-blend-mode: lighten; /* hide the PNG's slightly darker square background */
+}
+
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr auto;
+  }
+  .logo {
+    display: block;
+  }
+}

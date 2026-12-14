@@ -1,0 +1,45 @@
+.button {
+  --shadow: var(--px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: transform 80ms steps(2);
+}
+
+.primary {
+  background: var(--c-green);
+  color: var(--c-bg); /* ≈ 9.6:1 */
+  box-shadow:
+    var(--shadow) var(--shadow) 0 0 #1a7a44,
+    calc(var(--shadow) * 2) calc(var(--shadow) * 2) 0 0 rgb(0 0 0 / 0.4);
+}
+
+.primary::after {
+  content: "→";
+}
+
+.primary:hover {
+  transform: translate(calc(var(--shadow) * -0.5), calc(var(--shadow) * -0.5));
+}
+
+.primary:active {
+  transform: translate(var(--shadow), var(--shadow));
+  box-shadow: none;
+}
+
+.ghost {
+  color: var(--c-green);
+  box-shadow: inset 0 0 0 2px var(--c-green);
+}
+
+.ghost:hover {
+  background: var(--c-green-dim);
+}

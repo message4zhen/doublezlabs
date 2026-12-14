@@ -1,0 +1,29 @@
+/**
+ * Double Z Labs — static Next.js export served as a Worker with static assets.
+ * Docs: https://developers.cloudflare.com/workers/static-assets/
+ *
+ * There is no `main` script: this is an assets-only Worker. `npm run build`
+ * writes the site to ./out, and Wrangler uploads that folder.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "doublezlabs",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./out",
+    // Serve out/404.html with a 404 status for unknown paths.
+    "not_found_handling": "404-page",
+    // /about -> about.html, and redirects to the canonical form.
+    "html_handling": "auto-trailing-slash",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  // Custom domains (doublezlabs.com is an active Cloudflare zone). Cloudflare
+  // manages the DNS records and certificates for these hostnames. Email (MX/SPF)
+  // records are separate and unaffected — see README.md.
+  "routes": [
+    { "pattern": "doublezlabs.com", "custom_domain": true },
+    { "pattern": "www.doublezlabs.com", "custom_domain": true },
+  ],
+}

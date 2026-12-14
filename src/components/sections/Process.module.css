@@ -1,0 +1,49 @@
+.steps {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-left: 1.25rem;
+  border-left: var(--px) solid var(--c-green);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--c-green);
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.desc {
+  color: var(--c-muted);
+}
+
+@media (min-width: 820px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+
+  /* Pixel arrow between steps. */
+  .step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    top: 0;
+    right: -2.25rem;
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--c-red);
+  }
+}

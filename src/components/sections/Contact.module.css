@@ -1,0 +1,25 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.body {
+  max-width: 38rem;
+  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+}
+
+.command {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 3.5vw, 1.35rem);
+  color: var(--c-muted);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
