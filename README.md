@@ -41,7 +41,6 @@ public/
   brand/logo.png  logo used in the header and hero
   _headers        security headers + cache rules, applied by Workers static assets
 wrangler.jsonc    assets-only Worker: serves ./out
-brand/            original brand files (not served)
 ```
 
 ## Deploying to Cloudflare
