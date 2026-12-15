@@ -64,7 +64,8 @@ export interface SiteContent {
   readonly copyrightYear: number;
 }
 
-const email = "zhen@doublezlabs.com";
+const email = "contact@doublezlabs.com";
+const copyrightYear = new Date().getFullYear();
 
 export const site: SiteContent = {
   name: "Double Z Labs",
@@ -166,7 +167,7 @@ export const site: SiteContent = {
     body: "Have an agent that works in the demo but not yet in production? Tell us about it.",
     cta: "Get in touch",
   },
-  copyrightYear: 2026,
+  copyrightYear,
 };
 
 export const mailto = `mailto:${email}`;

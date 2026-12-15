@@ -60,41 +60,6 @@ npm run deploy         # next build && wrangler deploy
 
 The Worker is then live at `https://doublezlabs.<your-subdomain>.workers.dev`.
 
-## Custom domain: doublezlabs.com
-
-> ⚠️ **Read the email section below before changing anything.** Attaching the domain means moving its DNS to Cloudflare.
-
-A Worker [Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) requires `doublezlabs.com` to be an **active zone in your Cloudflare account**. The domain is registered at Porkbun, so that means:
-
-1. In the Cloudflare dashboard, **Add a domain** → `doublezlabs.com` (Free plan). Cloudflare scans and imports the existing DNS records.
-2. **Before changing nameservers**, check that the imported records include everything in the email section below. Add any that are missing.
-3. In Porkbun, replace the nameservers with the two Cloudflare gives you. Wait until the zone shows **Active**.
-4. Uncomment the `routes` block in `wrangler.jsonc`:
-   ```jsonc
-   "routes": [
-     { "pattern": "doublezlabs.com", "custom_domain": true },
-     { "pattern": "www.doublezlabs.com", "custom_domain": true }
-   ]
-   ```
-   Then run `npm run deploy`. Cloudflare creates the DNS records and TLS certificates for both hostnames. Remove any existing apex `A`/`AAAA` or `www` `CNAME` records first (for example Porkbun's parking records). A Custom Domain can't be created on a hostname that already has a CNAME.
-5. Optional: make `www` redirect to the apex instead of serving the same content. Drop the `www` route and add a Cloudflare **Redirect Rule** (`www.doublezlabs.com/*` → `https://doublezlabs.com/${1}`, 301), with a proxied DNS record for `www`.
-
-### Email forwarding (zhen@doublezlabs.com) must keep working
-
-Email forwarding runs on **Porkbun** today and depends on DNS records in the Porkbun zone. When the nameservers move to Cloudflare, Porkbun's DNS stops answering. **Email breaks unless these records exist in Cloudflare DNS before the switch.** Porkbun's email forwarding itself keeps working; it only needs the records to resolve.
-
-Recreate these in Cloudflare → DNS (all **DNS only**; MX and TXT can't be proxied anyway):
-
-| Type | Name | Content                                | Priority |
-| ---- | ---- | -------------------------------------- | -------- |
-| MX   | `@`  | `fwd1.porkbun.com`                     | 10       |
-| MX   | `@`  | `fwd2.porkbun.com`                     | 20       |
-| TXT  | `@`  | `v=spf1 include:_spf.porkbun.com ~all` | n/a      |
-
-Also copy **any other TXT/CNAME records** in the Porkbun zone. Examples: `_dmarc` (DMARC), DKIM selectors, and Google/LinkedIn/other site-verification TXT records.
-
-**Before switching, check these values against Porkbun → Domain Management → DNS.** Porkbun's panel is the source of truth; the table above is Porkbun's standard forwarding setup. Lower the TTLs a day ahead if you can. After the switch, send a test email to `zhen@doublezlabs.com` from an outside account.
-
 ## Moving to server features later (OpenNext)
 
 The site is a static export today. To add API routes or a contact form, switch to the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare). The components and content don't depend on static export, so they stay as they are.
