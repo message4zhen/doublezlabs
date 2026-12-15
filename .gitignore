@@ -177,3 +177,6 @@ next-env.d.ts
 .DS_Store
 cache/
 *.tsbuildinfo
+
+# Editor settings
+.vscode/
